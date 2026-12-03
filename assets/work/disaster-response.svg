@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="267" viewBox="0 0 420 267" xml:space="preserve" role="img" aria-label="Disaster Response. Problem: In a disaster, rumors spread as fast as facts, and responders need to tell them apart quickly. What I built: A Streamlit assistant that turns crisis tweets into structured data and checks each claim against evidence from the web. Stack: Python, Llama 3.1, RAG, FAISS, Streamlit.">
+<style>text{white-space:pre}.pulse{animation:p 2.4s ease-in-out infinite}.blink{animation:b 1.1s step-end infinite}@keyframes p{50%{opacity:.3}}@keyframes b{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.pulse,.blink{animation:none}}</style>
+<defs><clipPath id="r"><rect width="420" height="267" rx="10"/></clipPath></defs>
+<g clip-path="url(#r)"><rect width="420" height="267" fill="#0b0f14"/><rect width="420" height="34" fill="#10161d"/></g>
+<line x1="0" y1="34.5" x2="420" y2="34.5" stroke="#222b36"/>
+<rect x=".5" y=".5" width="419" height="266" rx="9.5" fill="none" stroke="#222b36"/>
+<circle cx="18" cy="17" r="4.5" fill="#ff5f57" opacity=".85"/><circle cx="33" cy="17" r="4.5" fill="#febc2e" opacity=".85"/><circle cx="48" cy="17" r="4.5" fill="#28c840" opacity=".85"/>
+<text x="210" y="21.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11.5" fill="#5f6b7a" text-anchor="middle">~/projects/disaster-response</text>
+
+<rect x="326" y="9" width="82" height="17" rx="8.5" fill="none" stroke="#1f5a43"/>
+<text x="367" y="21" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#3ddc97" text-anchor="middle">ai · thesis</text>
+<text x="20" y="66" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="-.3" fill="#e6edf3">Disaster Response</text>
+<text x="400" y="66" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="11" fill="#3ddc97" text-anchor="end">source ↗</text>
+<text x="20" y="96" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#f0b86e">problem:</text>
+<text x="20" y="114" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9aa6b2">In a disaster, rumors spread as fast as facts, and</text>
+<text x="20" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" fill="#9aa6b2">responders need to tell them apart quickly.</text>
+<text x="20" y="156" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10.5" fill="#6cb6e0">built:</text>
+<text x="20" y="174" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" fill="#e6edf3">A Streamlit assistant that turns crisis tweets into</text>
+<text x="20" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" fill="#e6edf3">structured data and checks each claim against evidence</text>
+<text x="20" y="210" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="12.5" fill="#e6edf3">from the web.</text>
+<rect x="20" y="226" width="54" height="21" rx="10.5" fill="#121922" stroke="#263140"/>
+<text x="47" y="240" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#9aa6b2" text-anchor="middle">Python</text>
+<rect x="80" y="226" width="72" height="21" rx="10.5" fill="#121922" stroke="#263140"/>
+<text x="116" y="240" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#9aa6b2" text-anchor="middle">Llama 3.1</text>
+<rect x="158" y="226" width="36" height="21" rx="10.5" fill="#121922" stroke="#263140"/>
+<text x="176" y="240" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#9aa6b2" text-anchor="middle">RAG</text>
+<rect x="200" y="226" width="48" height="21" rx="10.5" fill="#121922" stroke="#263140"/>
+<text x="224" y="240" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#9aa6b2" text-anchor="middle">FAISS</text>
+<rect x="254" y="226" width="72" height="21" rx="10.5" fill="#121922" stroke="#263140"/>
+<text x="290" y="240" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="10" fill="#9aa6b2" text-anchor="middle">Streamlit</text>
+</svg>
