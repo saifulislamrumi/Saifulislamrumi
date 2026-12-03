@@ -23,8 +23,8 @@ const WHOAMI = {
 const STATUS = [
   ["building", "full-stack TypeScript + GenAI products @ OffLift", "live"],
   ["shipping", "WordPress & WooCommerce sites for clients"],
-  ["stack", "TypeScript, React, TanStack, Hono, Bun, Postgres"],
-  ["ai", "LangChain, Ollama, LightRAG, Vercel AI SDK"],
+  ["stack", "TypeScript, React, TanStack, Hono, Drizzle, Postgres"],
+  ["ai", "AI SDK, OpenAI, Claude, LangChain, LiveKit, LightRAG"],
   ["open_to", "remote SWE roles · or in Chattogram, BD"],
   ["reach_me", "saifulislamsiam066@gmail.com", "link"],
 ];
@@ -83,14 +83,15 @@ const PROJECTS = [
 ];
 
 // Layers of a typical app of mine, top to bottom. `typed` layers share one TypeScript type system.
-// Icons: "si:<slug>" from simple-icons, anything else is a file name in the skill-icons repo.
+// Icons: "si:<slug>" from simple-icons, a string is a file name in the skill-icons repo, null draws a dot.
 const LAYERS = [
-  { dir: "interface/", role: "what people touch", typed: true, tools: [["React", "React-Dark"], ["TanStack", "si:tanstack"], ["Tailwind", "TailwindCSS-Dark"], ["Vite", "Vite-Dark"], ["TypeScript", "TypeScript"]] },
-  { dir: "api/", role: "typed RPC and REST", typed: true, tools: [["Hono", "si:hono"], ["Bun", "Bun-Dark"], ["Node.js", "NodeJS-Dark"], ["Express", "ExpressJS-Dark"], ["FastAPI", "FastAPI"], ["Better Auth", "si:betterauth"], ["Zod", "si:zod"]] },
+  { dir: "languages/", role: "what I write", tools: [["TypeScript", "TypeScript"], ["JavaScript", "JavaScript"], ["Python", "Python-Dark"], ["PHP", "PHP-Dark"], ["C++", "CPP"], ["C", "C"], ["Kotlin", "Kotlin-Dark"]] },
+  { dir: "interface/", role: "what people touch", typed: true, tools: [["React", "React-Dark"], ["TanStack", "si:tanstack"], ["Vite", "Vite-Dark"], ["Tailwind", "TailwindCSS-Dark"], ["Zustand", null], ["Jotai", null], ["React Hook Form", "si:reacthookform"], ["Radix UI", "si:radixui"], ["Three.js", "ThreeJS-Dark"], ["HTML", "HTML"], ["CSS", "CSS"]] },
+  { dir: "api/", role: "typed RPC and REST", typed: true, tools: [["Hono", "si:hono"], ["Bun", "Bun-Dark"], ["Node.js", "NodeJS-Dark"], ["Express", "ExpressJS-Dark"], ["FastAPI", "FastAPI"], ["Better Auth", "si:betterauth"], ["JWT", "si:jsonwebtokens"], ["Zod", "si:zod"], ["Resend", "si:resend"]] },
   { dir: "data/", role: "the schema is the source", typed: true, tools: [["PostgreSQL", "PostgreSQL-Dark"], ["Drizzle", "si:drizzle"], ["Supabase", "Supabase-Dark"], ["MySQL", "MySQL-Dark"], ["MongoDB", "MongoDB"]] },
-  { dir: "ai/", role: "LLMs on real data", tools: [["Python", "Python-Dark"], ["LangChain", "si:langchain"], ["Ollama", "si:ollama"], ["AI SDK", "Vercel-Dark"], ["TensorFlow", "TensorFlow-Dark"]] },
-  { dir: "ship/", role: "build, test, deploy", tools: [["Docker", "Docker"], ["Actions", "GithubActions-Dark"], ["Git", "Git"], ["GitHub", "Github-Dark"], ["Linux", "Linux-Dark"]] },
-  { dir: "client-sites/", role: "Figma to WordPress", tools: [["WordPress", "Wordpress"], ["WooCommerce", "si:woocommerce"], ["Elementor", "si:elementor"], ["PHP", "PHP-Dark"], ["Figma", "Figma-Dark"]] },
+  { dir: "ai/", role: "LLMs, agents, voice", tools: [["OpenAI", null], ["Claude", "si:anthropic"], ["Gemini", "si:googlegemini"], ["AI SDK", "Vercel-Dark"], ["LangChain", "si:langchain"], ["LiveKit", "si:livekit"], ["Ollama", "si:ollama"], ["FAISS", null], ["Chroma", null], ["TensorFlow", "TensorFlow-Dark"]] },
+  { dir: "ship/", role: "build, test, deploy", tools: [["Turborepo", "si:turborepo"], ["pnpm", "Pnpm-Dark"], ["Vitest", "Vitest-Dark"], ["Biome", "si:biome"], ["Docker", "Docker"], ["Actions", "GithubActions-Dark"], ["Vercel", "Vercel-Dark"], ["Railway", "si:railway"], ["Git", "Git"], ["GitHub", "Github-Dark"], ["Linux", "Linux-Dark"]] },
+  { dir: "client-sites/", role: "Figma to WordPress", tools: [["WordPress", "Wordpress"], ["WooCommerce", "si:woocommerce"], ["Elementor", "si:elementor"], ["ACF", null], ["Figma", "Figma-Dark"]] },
 ];
 
 const MOTTO = "If it can be built, I'll build it.";
@@ -100,6 +101,8 @@ const TMUX = { windows: ["whoami", "projects", "stack", "stats"], right: "OffLif
 const SI_COLOR = {
   tanstack: "#ff4154", hono: "#ff7a1a", betterauth: null, zod: "#6e9be0", drizzle: "#c5f74f",
   langchain: "#7fd1b9", ollama: null, woocommerce: "#b77bb0", elementor: "#e0336f",
+  reacthookform: "#ec5990", radixui: null, jsonwebtokens: "#fb015b", resend: null, anthropic: "#d97757",
+  googlegemini: "#8e75b2", livekit: null, turborepo: "#ef4444", biome: "#60a5fa", railway: null,
 };
 const SIMPLE_ICONS = "https://cdn.jsdelivr.net/npm/simple-icons@16.0.0/icons";
 const SKILL_ICONS = "https://cdn.jsdelivr.net/gh/tandpfun/skill-icons@7f7e691e71aec64e8354bf697835e009d1ad80f8/icons";
@@ -275,6 +278,7 @@ ${parts.join("\n")}`);
 }
 
 async function icon(id, x, y, size) {
+  if (!id) return `<circle cx="${x + size / 2}" cy="${y + size / 2}" r="3.5" fill="${C.green}"/>`;
   if (id.startsWith("si:")) {
     const slug = id.slice(3);
     const src = await (await fetch(`${SIMPLE_ICONS}/${slug}.svg`)).text();
@@ -288,7 +292,7 @@ async function icon(id, x, y, size) {
 }
 
 async function stack() {
-  const chipsX = 210, right = 790, rowH = 44, top = 92;
+  const chipsX = 210, right = 790, rowH = 50, top = 92;
   let y = top;
   const rows = [], spans = [];
   for (const layer of LAYERS) {
